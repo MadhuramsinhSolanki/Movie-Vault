@@ -25,8 +25,8 @@ export default function FilePathInput({
         // If we only get the filename, prompt user to enter full path
         if (fullPath === file.name) {
           const userPath = prompt(
-            `Browser security prevents accessing the full file path.\n\nPlease enter the complete file path for:\n${file.name}\n\nExample: C:\\Movies\\${file.name}`,
-            `C:\\Movies\\${file.name}`
+            `Browser security prevents accessing the full file path.\n\nPlease enter the complete file path for:\n${file.name}\n\nExample: C:\\Movies,Series\\${file.name}`,
+            `C:\\Movies,Series\\${file.name}`
           )
           if (userPath) {
             fullPath = userPath

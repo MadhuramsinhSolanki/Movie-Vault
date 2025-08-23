@@ -57,7 +57,7 @@ export default function FilePathHelp() {
                 <p className="text-sm mb-2">Type the complete file path directly:</p>
                 <div className="bg-gray-900 rounded p-2 text-sm font-mono">
                   <div className="text-green-400">Windows:</div>
-                  <div className="text-gray-300">C:\Movies\filename.mkv</div>
+                  <div className="text-gray-300">C:\Movies,Series\filename.mkv</div>
                   <div className="text-green-400 mt-2">Mac:</div>
                   <div className="text-gray-300">/Users/username/Movies/filename.mkv</div>
                   <div className="text-green-400 mt-2">Linux:</div>

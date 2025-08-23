@@ -125,40 +125,14 @@ export default function MovieCard({ movie, onDelete }) {
 
         <div className="flex items-center justify-between pt-3 border-t border-gray-700">
           <div className="flex space-x-2">
-            <button
-              onClick={() => {
-                if (movie.filePath) {
-                  try {
-                    // Normalize the file path for different operating systems
-                    let normalizedPath = movie.filePath
-                    
-                    // Handle Windows paths
-                    if (normalizedPath.includes('\\')) {
-                      normalizedPath = normalizedPath.replace(/\\/g, '/')
-                    }
-                    
-                    // Ensure proper file:// protocol format
-                    if (!normalizedPath.startsWith('file://')) {
-                      normalizedPath = `file:///${normalizedPath}`
-                    }
-                    
-                    // Remove duplicate slashes except after protocol
-                    normalizedPath = normalizedPath.replace(/([^:]\/)\/+/g, '$1')
-                    
-                    console.log('Opening file:', normalizedPath)
-                    window.open(normalizedPath, '_blank')
-                  } catch (error) {
-                    console.error('Error opening file:', error)
-                    alert(`Cannot open file: ${movie.filePath}\n\nTry opening the file manually or check if the path is correct.`)
-                  }
-                }
-              }}
+            <Link
+              href={`/movies/${movie._id}/play`}
               className="inline-flex items-center px-3 py-1.5 border border-gray-600 text-xs font-medium rounded text-gray-300 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500"
               title="Play movie"
             >
               <Play className="h-3 w-3 mr-1" />
               Play
-            </button>
+            </Link>
             
             <Link
               href={`/movies/${movie._id}/edit`}

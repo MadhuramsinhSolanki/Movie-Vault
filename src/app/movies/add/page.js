@@ -7,19 +7,12 @@ import Navbar from '../../../components/Navbar'
 import FilePathInput from '../../../components/FilePathInput'
 import FilePathHelp from '../../../components/FilePathHelp'
 
-const genres = [
-  'Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy', 'Horror', 
-  'Mystery', 'Romance', 'Sci-Fi', 'Thriller', 'Documentary', 'Animation', 
-  'Crime', 'Family', 'Musical', 'War', 'Western', 'Biography', 'History', 'Sport'
-]
-
 export default function AddMovie() {
   const { data: session } = useSession()
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
     title: '',
-    genre: [],
     filePath: '',
     fileSize: ''
   })
@@ -32,17 +25,6 @@ export default function AddMovie() {
     }))
   }
 
-  const handleGenreChange = (genre) => {
-    setFormData(prev => ({
-      ...prev,
-      genre: prev.genre.includes(genre)
-        ? prev.genre.filter(g => g !== genre)
-        : [...prev.genre, genre]
-    }))
-  }
-
-
-
   const handleSubmit = async (e) => {
     e.preventDefault()
     
@@ -52,10 +34,7 @@ export default function AddMovie() {
       return
     }
 
-    if (!formData.genre || formData.genre.length === 0) {
-      alert('Please select at least one genre')
-      return
-    }
+    // Genre will be auto-detected server-side
 
     setLoading(true)
 
@@ -98,7 +77,7 @@ export default function AddMovie() {
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="bg-gray-800 rounded-lg shadow-lg border border-gray-700 p-6">
           <h1 className="text-2xl font-bold text-white mb-6">Add Movie</h1>
-          <p className="text-gray-400 mb-6">Just the essentials - Name, File Path, and Genre</p>
+          <p className="text-gray-400 mb-6">Just the essentials - Name and File Path. Genre will be auto-detected.</p>
           
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Movie Name */}
@@ -136,28 +115,7 @@ export default function AddMovie() {
               />
             </div>
 
-            {/* Genres */}
-            <div>
-              <label className="block text-sm font-medium text-gray-300 mb-3">
-                Genres *
-              </label>
-              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
-                {genres.map(genre => (
-                  <label key={genre} className="flex items-center">
-                    <input
-                      type="checkbox"
-                      checked={formData.genre.includes(genre)}
-                      onChange={() => handleGenreChange(genre)}
-                      className="mr-2 rounded border-gray-600 text-yellow-500 bg-gray-700 focus:ring-yellow-500"
-                    />
-                    <span className="text-sm text-gray-300">{genre}</span>
-                  </label>
-                ))}
-              </div>
-              {formData.genre.length === 0 && (
-                <p className="text-xs text-gray-500 mt-1">Please select at least one genre</p>
-              )}
-            </div>
+            
 
             {/* Submit Button */}
             <div className="flex justify-end space-x-4">
